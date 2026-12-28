@@ -13,3 +13,6 @@ window/stretch/aspect="keep"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.043,0.082,0.106,1)
+[internationalization]
+locale/translations=PackedStringArray("res://i18n/ru.po")
+locale/fallback="en"

@@ -1,11 +1,15 @@
 extends SceneTree
-## Полное прохождение щелчками мыши. С параметром -- shots сохраняет кадры в user://shots.
+## Полное прохождение щелчками мыши. Параметры после --: shots сохраняет кадры в user://shots, ru играет по-русски.
 var game
 var failed := false
 var shots := false
+var tag := ""
 
 func _initialize():
 	shots = "shots" in OS.get_cmdline_user_args()
+	tag = "_ru" if "ru" in OS.get_cmdline_user_args() else ""
+	if FileAccess.file_exists(("user://test_settings%s.cfg" % tag)):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(("user://test_settings%s.cfg" % tag)))
 	run.call_deferred()
 
 func check(ok:bool, what:String):
@@ -15,16 +19,17 @@ func check(ok:bool, what:String):
 
 func start():
 	game = load("res://main.tscn").instantiate()
-	game.save_path = "user://test_only.cfg"
+	game.save_path = "user://test_only%s.cfg" % tag
+	game.settings_path = ("user://test_settings%s.cfg" % tag)
 	root.add_child(game)
 
 func shot(title:String):
 	if not shots:
 		return
-	DirAccess.make_dir_recursive_absolute("user://shots")
+	DirAccess.make_dir_recursive_absolute("user://shots%s" % tag)
 	await create_timer(0.35).timeout
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("user://shots/%s.png" % title)
+	root.get_texture().get_image().save_png("user://shots%s/%s.png" % [tag,title])
 
 func settle():
 	var limit := Time.get_ticks_msec() + 9000
@@ -63,16 +68,45 @@ func go(where:String, title:=""):
 	if game.place != "hall":
 		await use("exit")
 		check(game.place == "hall","не вернулась в зал")
+		check(game.hero.outfit == "home","не вернула пальто")
 	if where != "hall":
 		await use(where,"",title)
 		check(game.closeup.visible,"картина не открылась")
 		game.travel(where)
 		await settle()
 		check(game.place == where,"не вошла в " + where)
+		check(game.hero.outfit == where,"не переоделась для " + where)
 	hush()
+
+## Все строки в story.gd и world.gd с большой буквы или пробелом видит игрок: у каждой должен быть перевод.
+func check_translations():
+	var literal := RegEx.create_from_string('"((?:[^"\\\\]|\\\\.)*)"')
+	var speaker := RegEx.create_from_string("^([A-Z][A-Za-z ]{1,24}): (.+)$")
+	for language in game.LANGUAGES.slice(1):
+		var book := TranslationServer.get_translation_object(language[0])
+		check(book != null,"нет перевода " + language[0])
+		var count := 0
+		for file in ["story","world"]:
+			for row in FileAccess.get_file_as_string("res://%s.gd" % file).split("\n"):
+				if row.strip_edges().begins_with("#"):
+					continue
+				for m in literal.search_all(row):
+					var s := m.get_string(1).c_unescape()
+					if s.length() < 2 or not (" " in s or s[0] != s[0].to_lower()) or s == "Me: ":
+						continue
+					var p := speaker.search(s)
+					for piece in ([p.get_string(1),p.get_string(2)] if p else [s]):
+						if piece != "…":
+							count += 1
+							check(book.get_message(piece) != "","%s: нет перевода «%s»" % [language[0],piece])
+		check(count > 150,"проверено подозрительно мало строк: %d" % count)
 
 func run():
 	start()
+	check(TranslationServer.get_locale() == "en","основной язык не английский")
+	check_translations()
+	if "ru" in OS.get_cmdline_user_args():
+		game.next_language()
 	game.reset_game()
 	await shot("01_house")
 	game.start()
@@ -100,8 +134,14 @@ func run():
 	# Сохранение посреди игры.
 	hush()
 	game.save_game()
+	var language := TranslationServer.get_locale()
+	game.next_language()
+	check(TranslationServer.get_locale() != language,"язык не переключился")
 	game.free()
 	start()
+	check(TranslationServer.get_locale() != language,"язык не запомнился")
+	game.next_language()
+	check(game.hero.outfit == "village","наряд не восстановился")
 	check(game.place == "village" and game.items == ["leaf","lamp_off"],"сохранение не восстановилось")
 	await go("market")
 	await use("forge","lamp_off")

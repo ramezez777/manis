@@ -14,40 +14,40 @@ const SCALES := {"hall":[822.0,0.8,915.0,0.94],"market":[745.0,0.76,850.0,0.88],
 # [id, подпись, область, куда подойти]
 const SPOTS := {
 	"hall":[
-		["lock","Дверь с двенадцатью замками",Rect2(668,150,352,640),Vector2(845,840)],
-		["market","Картина с улиткой",Rect2(428,320,182,232),Vector2(500,835)],
-		["village","Картина с деревней",Rect2(440,72,166,232),Vector2(560,835)],
-		["snow","Зимняя картина",Rect2(74,92,176,214),Vector2(190,835)],
-		["forest","Осенняя картина",Rect2(260,92,166,214),Vector2(330,835)],
-		["islands","Летающие острова",Rect2(70,330,174,220),Vector2(190,835)],
-		["lighthouse","Маяк",Rect2(254,330,160,220),Vector2(330,835)],
-		["observatory","Обсерватория",Rect2(1077,92,166,214),Vector2(1150,835)],
-		["maze","Лабиринт",Rect2(1256,92,150,214),Vector2(1330,835)],
-		["volcano","Вулкан",Rect2(1420,92,152,214),Vector2(1490,835)],
-		["crystals","Пещера",Rect2(1077,330,168,220),Vector2(1150,835)],
-		["trees","Дома на дереве",Rect2(1248,330,168,220),Vector2(1330,835)],
-		["deer","Олень в руинах",Rect2(1428,330,146,220),Vector2(1490,835)]],
+		["lock","Door with twelve locks",Rect2(668,150,352,640),Vector2(845,840)],
+		["market","Painting of a snail",Rect2(428,320,182,232),Vector2(500,835)],
+		["village","Painting of a village",Rect2(440,72,166,232),Vector2(560,835)],
+		["snow","Winter painting",Rect2(74,92,176,214),Vector2(190,835)],
+		["forest","Autumn painting",Rect2(260,92,166,214),Vector2(330,835)],
+		["islands","Floating islands",Rect2(70,330,174,220),Vector2(190,835)],
+		["lighthouse","Lighthouse",Rect2(254,330,160,220),Vector2(330,835)],
+		["observatory","Observatory",Rect2(1077,92,166,214),Vector2(1150,835)],
+		["maze","Maze",Rect2(1256,92,150,214),Vector2(1330,835)],
+		["volcano","Volcano",Rect2(1420,92,152,214),Vector2(1490,835)],
+		["crystals","Cave",Rect2(1077,330,168,220),Vector2(1150,835)],
+		["trees","Tree houses",Rect2(1248,330,168,220),Vector2(1330,835)],
+		["deer","Deer in the ruins",Rect2(1428,330,146,220),Vector2(1490,835)]],
 	"market":[
-		["exit","Вернуться в зал",Rect2(135,505,192,288),Vector2(240,812)],
-		["forge","Горн",Rect2(860,470,280,280),Vector2(1195,790)],
-		["rabbit","Заяц-кузнец",Rect2(430,440,360,315),Vector2(395,800)],
-		["stall","Овощная лавка",Rect2(1290,400,235,300),Vector2(1440,790)],
-		["slime","Блестящий след",Rect2(2030,745,280,60),Vector2(2010,835)],
-		["queen","Её Медлительность",Rect2(1700,190,700,570),Vector2(1670,815)],
-		["cheese","Торговец сыром",Rect2(2625,410,120,280),Vector2(2790,800)],
-		["knight","Рыцарь",Rect2(2415,465,300,370),Vector2(2380,843)],
-		["bed","Грядка",Rect2(3120,620,640,220),Vector2(3070,848)],
-		["imp","Садовник",Rect2(3800,615,287,212),Vector2(3780,848)]],
+		["exit","Back to the hall",Rect2(135,505,192,288),Vector2(240,812)],
+		["forge","Forge",Rect2(860,470,280,280),Vector2(1195,790)],
+		["rabbit","Rabbit the Smith",Rect2(430,440,360,315),Vector2(395,800)],
+		["stall","Vegetable stall",Rect2(1290,400,235,300),Vector2(1440,790)],
+		["slime","Shiny trail",Rect2(2030,745,280,60),Vector2(2010,835)],
+		["queen","Her Slowness",Rect2(1700,190,700,570),Vector2(1670,815)],
+		["cheese","Cheese seller",Rect2(2625,410,120,280),Vector2(2790,800)],
+		["knight","Knight",Rect2(2415,465,300,370),Vector2(2380,843)],
+		["bed","Garden bed",Rect2(3120,620,640,220),Vector2(3070,848)],
+		["imp","Gardener",Rect2(3800,615,287,212),Vector2(3780,848)]],
 	"village":[
-		["exit","Вернуться в зал",Rect2(230,530,192,288),Vector2(326,845)],
-		["leaf","Кленовый лист",Rect2(490,830,85,60),Vector2(480,860)],
-		["lamp","Ручной фонарь",Rect2(645,520,108,165),Vector2(690,850)],
-		["stone","Каменный Фонарь",Rect2(1190,466,260,350),Vector2(1165,850)],
-		["windows","Дом с жёлтыми окнами",Rect2(770,480,400,215),Vector2(960,850)],
-		["dark","Тьма за мостом",Rect2(1500,0,2800,941),Vector2(1450,855)],
-		["moon","Лунная дорожка",Rect2(2900,668,320,132),Vector2(3058,840)],
-		["bell","Колокол",Rect2(3770,530,196,215),Vector2(3745,850)],
-		["carp","Небесный Карп",Rect2(3270,60,800,400),Vector2(3400,850)]]}
+		["exit","Back to the hall",Rect2(230,530,192,288),Vector2(326,845)],
+		["leaf","Maple leaf",Rect2(490,830,85,60),Vector2(480,860)],
+		["lamp","Hand lantern",Rect2(645,520,108,165),Vector2(690,850)],
+		["stone","Stone Lantern",Rect2(1190,466,260,350),Vector2(1165,850)],
+		["windows","House with yellow windows",Rect2(770,480,400,215),Vector2(960,850)],
+		["dark","Darkness beyond the bridge",Rect2(1500,0,2800,941),Vector2(1450,855)],
+		["moon","Moonlit water",Rect2(2900,668,320,132),Vector2(3058,840)],
+		["bell","Bell",Rect2(3770,530,196,215),Vector2(3745,850)],
+		["carp","Sky Carp",Rect2(3270,60,800,400),Vector2(3400,850)]]}
 var place := ""
 var state := {}
 var props := {}
@@ -88,7 +88,6 @@ func setup(where:String, flags:Dictionary):
 			sprite("bell_cracked","bell_cracked",Vector2(3780,532)).scale = Vector2(0.8,0.8)
 			sprite("bell_ok","bell_ok",Vector2(3780,532)).scale = Vector2(0.8,0.8)
 			dark = Node2D.new()
-			dark.z_index = 5
 			add_child(dark)
 			for strip in [[1440.0,1720.0,0.0,0.95],[1720.0,4400.0,0.95,0.98]]:
 				var p := Polygon2D.new()

@@ -1,0 +1,578 @@
+# Русский перевод. msgid - текст из кода, msgstr - перевод.
+msgid ""
+msgstr ""
+"Project-Id-Version: Twelve Frames\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Hint"
+msgstr "Подсказать"
+
+msgid "Restart"
+msgstr "Заново"
+
+msgid "Enter"
+msgstr "Войти"
+
+msgid "There's a light in the attic. But nobody has lived here for forty years…"
+msgstr "На чердаке горит свет. А ведь здесь уже лет сорок никто не живёт…"
+
+msgid "Your bag is empty. Click the floor to walk, or an object to examine it."
+msgstr "Сумка пуста. Щёлкните по полу, чтобы идти, или по предмету, чтобы его рассмотреть."
+
+msgid "Step back"
+msgstr "Отойти"
+
+msgid "Me"
+msgstr "Я"
+
+msgid "My fingers just press against the canvas. This frame won't let me in yet."
+msgstr "Пальцы упираются в холст. Эта рама пока не пускает."
+
+msgid "Enter the painting"
+msgstr "Войти в картину"
+
+msgid "Could not save the game."
+msgstr "Не удалось сохранить игру."
+
+msgid "Sure?"
+msgstr "Точно?"
+
+msgid "Door with twelve locks"
+msgstr "Дверь с двенадцатью замками"
+
+msgid "Painting of a snail"
+msgstr "Картина с улиткой"
+
+msgid "Painting of a village"
+msgstr "Картина с деревней"
+
+msgid "Winter painting"
+msgstr "Зимняя картина"
+
+msgid "Autumn painting"
+msgstr "Осенняя картина"
+
+msgid "Floating islands"
+msgstr "Летающие острова"
+
+msgid "Lighthouse"
+msgstr "Маяк"
+
+msgid "Observatory"
+msgstr "Обсерватория"
+
+msgid "Maze"
+msgstr "Лабиринт"
+
+msgid "Volcano"
+msgstr "Вулкан"
+
+msgid "Cave"
+msgstr "Пещера"
+
+msgid "Tree houses"
+msgstr "Дома на дереве"
+
+msgid "Deer in the ruins"
+msgstr "Олень в руинах"
+
+msgid "Back to the hall"
+msgstr "Вернуться в зал"
+
+msgid "Forge"
+msgstr "Горн"
+
+msgid "Rabbit the Smith"
+msgstr "Заяц-кузнец"
+
+msgid "Vegetable stall"
+msgstr "Овощная лавка"
+
+msgid "Shiny trail"
+msgstr "Блестящий след"
+
+msgid "Her Slowness"
+msgstr "Её Медлительность"
+
+msgid "Cheese seller"
+msgstr "Торговец сыром"
+
+msgid "Knight"
+msgstr "Рыцарь"
+
+msgid "Garden bed"
+msgstr "Грядка"
+
+msgid "Gardener"
+msgstr "Садовник"
+
+msgid "Maple leaf"
+msgstr "Кленовый лист"
+
+msgid "Hand lantern"
+msgstr "Ручной фонарь"
+
+msgid "Stone Lantern"
+msgstr "Каменный Фонарь"
+
+msgid "House with yellow windows"
+msgstr "Дом с жёлтыми окнами"
+
+msgid "Darkness beyond the bridge"
+msgstr "Тьма за мостом"
+
+msgid "Moonlit water"
+msgstr "Лунная дорожка"
+
+msgid "Bell"
+msgstr "Колокол"
+
+msgid "Sky Carp"
+msgstr "Небесный Карп"
+
+msgid "Unlit lantern"
+msgstr "Погасший фонарь"
+
+msgid "A paper lantern. The wick inside is dry."
+msgstr "Бумажный фонарь. Внутри сухой фитиль."
+
+msgid "Burning lantern"
+msgstr "Горящий фонарь"
+
+msgid "Fire from the forge. I can feel its warmth through the paper."
+msgstr "Огонь из кузницы. Греет даже сквозь бумагу."
+
+msgid "Fairy-tale red. It never wilts."
+msgstr "Красный, как в сказке. Не вянет."
+
+msgid "Empty jug"
+msgstr "Пустой кувшин"
+
+msgid "A clay jug. I could fill it with something."
+msgstr "Глиняный кувшин. Можно что-нибудь набрать."
+
+msgid "Jug of moon water"
+msgstr "Кувшин лунной воды"
+
+msgid "The water glows. It chimes softly when I tilt it."
+msgstr "Вода светится. Тихо звенит, если наклонить."
+
+msgid "Jug of royal slime"
+msgstr "Кувшин королевской слизи"
+
+msgid "Sticks to everything. Glue fit for a queen."
+msgstr "Липнет ко всему. Клей, достойный короны."
+
+msgid "Head of cabbage"
+msgstr "Кочан капусты"
+
+msgid "A green ball in a hundred coats."
+msgstr "Зелёный шар в ста рубашках."
+
+msgid "Wooden mallet"
+msgstr "Деревянная колотушка"
+
+msgid "The knight used it to wake his squire."
+msgstr "Рыцарь будил ею оруженосца."
+
+msgid "Market key"
+msgstr "Ключ с рынка"
+
+msgid "Golden, with a trefoil. Smells of cabbage."
+msgstr "Золотой, с трилистником. Пахнет капустой."
+
+msgid "Carp's key"
+msgstr "Ключ карпа"
+
+msgid "Cold and wet. There's a scale stuck to it."
+msgstr "Холодный и мокрый. На нём чешуйка."
+
+msgid "No smoke, no lights. They must be freezing. If only they had a living flame…"
+msgstr "Ни дыма, ни огонька. Замёрзли, наверное. Им бы живого огня…"
+
+msgid "A stone door among the leaves. There's a maple leaf carved on it."
+msgstr "Каменная дверь в листве. На ней вырезан кленовый лист."
+
+msgid "The windmill has stopped, its sails are stuck. Something slippery would help."
+msgstr "Мельница замерла, крылья заело. Смазать бы их чем-нибудь скользким."
+
+msgid "The beam points one way only. As if it's waiting for someone."
+msgstr "Луч светит в одну сторону. Будто кого-то ждёт."
+
+msgid "The telescope is aimed at the moon. Is it the same moon as in the village?"
+msgstr "Телескоп смотрит на луну. Интересно, на ту же, что и в деревне?"
+
+msgid "Something glitters in the pavilion at the heart of the maze."
+msgstr "В беседке посреди лабиринта что-то блестит."
+
+msgid "I can feel the heat from here. I can't go in without water."
+msgstr "Жарко даже отсюда. Без воды туда нельзя."
+
+msgid "The crystals are ringing. As if they're answering a bell somewhere."
+msgstr "Кристаллы звенят. Словно отвечают какому-то колоколу."
+
+msgid "All the little lanterns are lit, except one."
+msgstr "Все фонарики горят, кроме одного."
+
+msgid "The deer is looking right at me. I think it's hungry."
+msgstr "Олень смотрит прямо на меня. Кажется, он голодный."
+
+msgid "The forge is blazing.\nIt could light a flame"
+msgstr "Горн пылает.\nОт него можно зажечь огонь"
+
+msgid "The garden bed is dry.\nIt needs water"
+msgstr "Грядка засохла.\nНужна вода"
+
+msgid "The snail looks sad.\nThere's a key on her shell"
+msgstr "Улитка грустит.\nУ неё на панцире ключ"
+
+msgid "The trail is shiny\nand sticky as glue"
+msgstr "След блестит\nи липнет, как клей"
+
+msgid "The seller is gazing\nat the autumn painting"
+msgstr "Торговец смотрит\nна осеннюю картину"
+
+msgid "A red leaf\non the pier"
+msgstr "Красный лист\nна пристани"
+
+msgid "The stone lantern is out.\nIt needs fire"
+msgstr "Каменный фонарь погас.\nНужен огонь"
+
+msgid "The water glows\nunder the moon"
+msgstr "Вода светится\nпод луной"
+
+msgid "The bell is cracked.\nIt needs strong glue"
+msgstr "Колокол треснул.\nНужен крепкий клей"
+
+msgid "The bell is mended.\nWhat could strike it?"
+msgstr "Колокол цел.\nЧем бы ударить?"
+
+msgid "The carp has a key!"
+msgstr "У карпа ключ!"
+
+msgid "The door slammed shut! Twelve locks… and not a single key."
+msgstr "Дверь захлопнулась! Двенадцать замков… и ни одного ключа."
+
+msgid "These paintings are alive. Somebody's feeler is poking out of a frame."
+msgstr "А картины-то живые. Из рамы торчит чей-то усик."
+
+msgid "I'll take a closer look. Maybe one of them holds what another is missing."
+msgstr "Подойду поближе и рассмотрю. Вдруг в одной найдётся то, чего не хватает в другой."
+
+msgid "A leaf in a jug? Pretty, but pointless."
+msgstr "Лист в кувшине? Красиво, но зачем."
+
+msgid "I can always glue the mallet to the jug later."
+msgstr "Приклеить колотушку к кувшину я всегда успею."
+
+msgid "Those two are no use together."
+msgstr "Вместе они ни на что не годятся."
+
+msgid "I have to enter the painting first."
+msgstr "Сначала надо войти в картину."
+
+msgid "No, that doesn't fit here."
+msgstr "Нет, сюда это не подходит."
+
+msgid "I don't think that will help."
+msgstr "Не думаю, что это поможет."
+
+msgid "I'll save it for something else."
+msgstr "Приберегу для чего-нибудь другого."
+
+msgid "Click! The second lock drops to the floor."
+msgstr "Щёлк! Второй замок упал на пол."
+
+msgid "There's someone behind the door… Footsteps. And they've stopped."
+msgstr "За дверью кто-то есть… Шаги. И они остановились."
+
+msgid "Narrator"
+msgstr "Рассказчик"
+
+msgid "Two of the twelve locks are open. The demo ends here, but you can keep exploring the worlds."
+msgstr "Два замка из двенадцати открыты. Здесь демоверсия заканчивается, но по мирам можно гулять дальше."
+
+msgid "Click! That's one."
+msgstr "Щёлк! Есть один."
+
+msgid "Only… um… eleven to go."
+msgstr "Осталось… м-м… одиннадцать."
+
+msgid "A lock needs a key, not this."
+msgstr "Замку нужен ключ, а не это."
+
+msgid "I have a key! I should pick it from my bag and use it on the lock."
+msgstr "Ключ у меня! Надо выбрать его в сумке и вставить в замок."
+
+msgid "The door says \"Every painting has its key\". Locks left: %d."
+msgstr "На двери надпись «У каждой картины свой ключ». Осталось замков — %d."
+
+msgid "The wick caught at the first spark!"
+msgstr "Фитиль занялся с первой искры!"
+
+msgid "Rabbit"
+msgstr "Заяц"
+
+msgid "Take care of it. Neither wind nor water can put out my fire."
+msgstr "Береги его. Мой огонь не гаснет ни от ветра, ни от воды."
+
+msgid "Burn such a beautiful leaf? Never."
+msgstr "Сжечь такой красивый лист? Ни за что."
+
+msgid "So hot! I could light something from this fire."
+msgstr "Жарко! От такого огня можно что-нибудь зажечь."
+
+msgid "A lantern? Stick it right into the forge, don't be shy."
+msgstr "Фонарь? Так суй его прямо в горн, не стесняйся."
+
+msgid "Not for me. My paws are full of trumpet."
+msgstr "Мне не надо. У меня руки трубой заняты."
+
+msgid "Why are you playing a trumpet into the furnace?"
+msgstr "Почему вы трубите в печку?"
+
+msgid "The master said \"Blow on the coals\". He never said with what."
+msgstr "Так ведь горн! Мастер велел «дуй в горн». Вот, дую."
+
+msgid "Does it help?"
+msgstr "И помогает?"
+
+msgid "Very much. This is a living flame, it burns even where there's water all around."
+msgstr "Ещё как. Этот огонь зовут живым, он горит даже там, где кругом вода."
+
+msgid "Stall keeper"
+msgstr "Торговка"
+
+msgid "What a leaf! But I have nothing to trade. Show it to the cheesemonger, he adores autumn."
+msgstr "Какой лист! Но мне нечего дать взамен. Покажи его сырнику, он осень обожает."
+
+msgid "The Queen has eaten! Now she'll spend three days thinking about supper."
+msgstr "Королева поела! Теперь три дня будет думать об ужине."
+
+msgid "May I have a cabbage?"
+msgstr "Можно кочан капусты?"
+
+msgid "These are painted, dear. Just for show."
+msgstr "Эти нарисованные, милая. Для красоты."
+
+msgid "Her husband"
+msgstr "Торговец"
+
+msgid "Real ones grow in the bed by the east wall. Or did, until the soil dried up."
+msgstr "Настоящая растёт на грядке у восточной стены. Росла. Пока земля не высохла."
+
+msgid "Queen"
+msgstr "Королева"
+
+msgid "Green. Ball. In a hundred coats."
+msgstr "Зелёный. Шар. В ста рубашках."
+
+msgid "Tasty."
+msgstr "Вкусно."
+
+msgid "The key slid off her shell right into my hands!"
+msgstr "Ключ сам соскользнул с панциря прямо мне в руки!"
+
+msgid "And the Queen has left a shiny trail. It's so sticky!"
+msgstr "А за королевой остался блестящий след. Липкий какой!"
+
+msgid "This… is… not… lunch."
+msgstr "Это… не… обед."
+
+msgid "I… shall think… about supper."
+msgstr "Я… подумаю… об ужине."
+
+msgid "Your Majesty, may I take the key?"
+msgstr "Ваше Величество, можно взять ключ?"
+
+msgid "First… lunch."
+msgstr "Сначала… обед."
+
+msgid "I want a green ball… in a hundred coats."
+msgstr "Хочу зелёный шар… в ста рубашках."
+
+msgid "Thank you, but I'm on duty."
+msgstr "Благодарю, но я на службе."
+
+msgid "Cabbage! Not for me, quick, take it to Her Majesty!"
+msgstr "Капуста! Не мне, скорее Её Величеству!"
+
+msgid "Her Majesty has been choosing her lunch for three days. And I've been kneeling all this time."
+msgstr "Её Величество уже три дня выбирает обед. А я всё это время стою на коленях."
+
+msgid "Feed her, and I'll give you the loudest thing I own."
+msgstr "Накорми её, и я отдам тебе самое громкое, что у меня есть."
+
+msgid "She ate! Take this mallet. I used it to wake my squire, they could hear it three kingdoms away."
+msgstr "Она поела! Держи колотушку. Я будил ею оруженосца, слышно было в трёх королевствах."
+
+msgid "Won't you get up?"
+msgstr "А вы не встанете?"
+
+msgid "My legs have gone numb."
+msgstr "Ноги затекли."
+
+msgid "One more minute. I can already feel the right leg."
+msgstr "Ещё минутку. Правую ногу я уже чувствую."
+
+msgid "Cheesemonger"
+msgstr "Сырник"
+
+msgid "Red! A real one! It's always summer here, I've never seen anything like it."
+msgstr "Красный! Настоящий! У нас тут вечное лето, я такого никогда не видел."
+
+msgid "Take the jug. It's a good one, just empty."
+msgstr "Бери кувшин. Он хороший, только пустой."
+
+msgid "No, no. I'd like something… autumnal."
+msgstr "Нет-нет. Мне бы чего-нибудь… осеннего."
+
+msgid "I hung the leaf above the cheese. Now it's October in my shop."
+msgstr "Повесил лист над сыром. Теперь у меня в лавке октябрь."
+
+msgid "What's that jug under your counter?"
+msgstr "Что это у вас за кувшин под прилавком?"
+
+msgid "Yours for a little piece of autumn. We never get any here, the artist didn't paint it."
+msgstr "Отдам за кусочек осени. У нас на рынке её не бывает, художник не нарисовал."
+
+msgid "A full jug of royal slime. It sets hard as stone!"
+msgstr "Полный кувшин королевской слизи. Застывает, как камень!"
+
+msgid "It sticks to my shoe like mad. Great glue, if only I had something to collect it in."
+msgstr "Липнет к ботинку намертво. Отличный клей, набрать бы его во что-нибудь."
+
+msgid "They grow before my eyes. But one cabbage is enough for me."
+msgstr "Растёт на глазах. Но мне хватит и одного кочана."
+
+msgid "The biggest one! It's heavy."
+msgstr "Самый большой кочан! Тяжёлый."
+
+msgid "The soil is drinking the moon water… Oh! They're coming up! Six cabbages at once!"
+msgstr "Земля пьёт лунную воду… Ой! Лезет! Сразу шесть кочанов!"
+
+msgid "Now that's what I call watering. Take any one, you've earned it."
+msgstr "Вот это полив. Бери любой, заслужила."
+
+msgid "The jug is empty, there's nothing to water with."
+msgstr "Кувшин пустой, поливать нечем."
+
+msgid "The soil is cracked. It hasn't seen water in ages."
+msgstr "Земля растрескалась. Здесь давно не было воды."
+
+msgid "You have a jug, that's half the job. Now find water the moon has slept in."
+msgstr "Кувшин есть, полдела сделано. Теперь найди воду, в которой ночевала луна."
+
+msgid "That's the one! Pour it on the bed, not on me!"
+msgstr "Она самая! Лей на грядку, не на меня!"
+
+msgid "Six cabbages in one second. I'll write that in the margins."
+msgstr "Шесть кочанов за одну секунду. Напишу об этом на полях."
+
+msgid "Nothing grows. I tried well water, I tried rain water. It won't have it."
+msgstr "Не растёт. Лил колодезную, лил дождевую. Не хочет."
+
+msgid "My gran used to say you need water the moon has slept in. But we don't even have nights here."
+msgstr "Бабка моя говорила, нужна вода, в которой ночевала луна. А у нас и ночи-то нет."
+
+msgid "A maple leaf. As red as can be."
+msgstr "Кленовый лист. Красный-красный."
+
+msgid "The lantern is out, but the paper is whole. All it needs is fire."
+msgstr "Фонарь не горит, но бумага целая. Нужен только огонь."
+
+msgid "Voice behind the window"
+msgstr "Голос за окном"
+
+msgid "The bridge is lit! Will we hear the bell soon, too?"
+msgstr "Мост светится! Значит, скоро и колокол услышим?"
+
+msgid "We're not coming out. The Stone Lantern is dark, nobody can cross the bridge."
+msgstr "Не выйдем. Каменный Фонарь погас, по мосту ходить нельзя."
+
+msgid "One small lantern isn't enough, the dark swallows it. But if I lit the big stone one…"
+msgstr "Одного фонарика мало, тьма его глотает. Вот если зажечь большой, каменный…"
+
+msgid "I can't see a thing. One step and I'm in the water. I need light first."
+msgstr "Ничего не видно. Шагну и окажусь в воде. Сначала нужен свет."
+
+msgid "Warmth… Go on, don't be afraid. Past the bridge the moon drinks from the lake, and farther on hangs a bell."
+msgstr "Тепло… Иди смело. За мостом луна пьёт из озера, а дальше висит колокол."
+
+msgid "The Carp used to come when it rang. But the bell cracked and fell silent."
+msgstr "На его звон приплывал Карп. Но колокол треснул и замолчал."
+
+msgid "Aaah. I haven't burned in a hundred years."
+msgstr "А-а-ах. Сто лет не горел."
+
+msgid "I can see the bridge! And the moon beyond it!"
+msgstr "Мост видно! И луну за ним!"
+
+msgid "Two souls without a flame. Pleasant, but dark."
+msgstr "Две погасшие души. Приятно, но темно."
+
+msgid "Don't be scared. I speak rarely and to the point."
+msgstr "Не пугайся. Я говорю редко и по делу."
+
+msgid "The flood put out my fire. Ordinary fire won't burn here, it's too damp. I need a living flame."
+msgstr "Мой огонь залило. Обычный тут не горит, слишком сыро. Нужен живой."
+
+msgid "Where can I get one?"
+msgstr "А где его взять?"
+
+msgid "Where metal is forged. But we have no smithies. Look in another frame."
+msgstr "Там, где куют. Но у нас кузниц нет. Поищи в другой раме."
+
+msgid "I don't need more moon water. The jug will be useful for something else."
+msgstr "Лунной воды больше не нужно. Кувшин пригодится для другого."
+
+msgid "I scooped it right out of the moonlight. The water glows!"
+msgstr "Зачерпнула прямо из лунной дорожки. Вода светится!"
+
+msgid "The moon is lying on the water. I can't carry it in my hands, I need a vessel."
+msgstr "Луна лежит на воде. Ладонями не донести, нужна посудина."
+
+msgid "The slime ran into the crack and set. Good as new! Now it needs a proper strike."
+msgstr "Слизь затекла в трещину и застыла. Как новенький! Теперь бы ударить посильнее."
+
+msgid "Clunk… A cracked bell won't sing. I have to glue it first."
+msgstr "Бр-ряк… Треснутый колокол не поёт. Сначала надо его склеить."
+
+msgid "It's still humming softly."
+msgstr "Он до сих пор тихонько гудит."
+
+msgid "The crack is gone. I should strike it with something heavy."
+msgstr "Трещины нет. Ударить бы чем-нибудь тяжёлым."
+
+msgid "There's a crack running down the bell. What could I seal it with?"
+msgstr "По колоколу идёт трещина. Чем же её заклеить?"
+
+msgid "Who called?"
+msgstr "Кто звал?"
+
+msgid "I did. Sorry it was so loud."
+msgstr "Я. Извините, что так громко."
+
+msgid "A hundred years of silence. Loud is just right. Take what I have been guarding."
+msgstr "Сто лет тишины. Громко в самый раз. Возьми то, что я стерёг."
+
+msgid "Another key! Thank you!"
+msgstr "Второй ключ! Спасибо!"
+
+msgid "Remember, child. The paintings can see each other, even when you're not looking."
+msgstr "Помни, девочка. Картины видят друг друга, даже когда ты не смотришь."
+
+msgid "Swim on. You have ten more frames."
+msgstr "Плыви. У тебя ещё десять рам."
+
+msgid "I'm inside the painting! And it has painted me a gown and a cape. I look like I belong here."
+msgstr "Я внутри картины! И она нарисовала мне платье с накидкой. Как будто я всегда здесь жила."
+
+msgid "A yukata and wooden sandals! Now I'm part of this print. There's light in the windows, but beyond the bridge it's pitch dark."
+msgstr "Юката и деревянные сандалии! Теперь я часть этой гравюры. В окнах свет, а за мостом совсем темно."
+
+msgid "Twelve Frames"
+msgstr "Двенадцать рам"

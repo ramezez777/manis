@@ -10,7 +10,11 @@ const GOLD := Color("ffcf77")
 const INK := Color("102431")
 const START := {"hall":Vector2(845,870),"market":Vector2(330,830),"village":Vector2(400,855)}
 
+# Первый язык основной: на нём написаны тексты в коде. Остальные лежат в i18n/<код>.po.
+const LANGUAGES := [["en","English"],["ru","Русский"]]
+
 var save_path := "user://frames2.cfg"
+var settings_path := "user://settings.cfg"
 var place := "house"
 var flags := {}
 var items: Array = []
@@ -21,6 +25,9 @@ var world: Node2D
 var hero: Node2D
 var pending := []
 var lines: Array = []
+var line := ""
+var look_id := ""
+var language_button: Button
 var after := Callable()
 var cam := 0.0
 var last_exit := "hall"
@@ -44,6 +51,7 @@ var live_world: Node2D
 
 func _ready():
 	story.game = self
+	load_language()
 	stage.size = VIEW
 	stage.clip_contents = true
 	stage.gui_input.connect(on_stage_input)
@@ -60,6 +68,10 @@ func _ready():
 	closeup.visible = false
 	add_child(closeup)
 	build_caption()
+	language_button = button("",next_language,self,Vector2(1146,14),Vector2(120,42))
+	language_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	language_button.add_theme_font_size_override("font_size",17)
+	show_language()
 	fade.color = Color(INK.darkened(0.5),0)
 	fade.size = Vector2(1280,820)
 	fade.mouse_filter = MOUSE_FILTER_IGNORE
@@ -125,9 +137,9 @@ func build_hud():
 	bar.add_child(bag)
 	text(note,20,Color.WHITE,bar)
 	note.position = Vector2(30,34)
-	button("Подсказать",show_hints,bar,Vector2(960,27),Vector2(150,46)).name = "Hint"
-	button("Заново",ask_reset,bar,Vector2(1122,27),Vector2(134,46)).name = "Reset"
-	button("Войти",start,bar,Vector2(1100,27),Vector2(156,46)).name = "Start"
+	button("Hint",show_hints,bar,Vector2(960,27),Vector2(150,46)).name = "Hint"
+	button("Restart",ask_reset,bar,Vector2(1122,27),Vector2(134,46)).name = "Reset"
+	button("Enter",start,bar,Vector2(1100,27),Vector2(156,46)).name = "Start"
 	refresh_bag()
 
 func build_caption():
@@ -156,7 +168,7 @@ func refresh_bag():
 	bar.get_node("Hint").visible = inside
 	bar.get_node("Reset").visible = inside
 	note.visible = not inside or items.is_empty()
-	note.text = "На чердаке горит свет. А ведь здесь уже лет сорок никто не живёт…" if not inside else "Сумка пуста. Щёлкните по полу, чтобы идти, или по предмету, чтобы его рассмотреть."
+	note.text = "There's a light in the attic. But nobody has lived here for forty years…" if not inside else "Your bag is empty. Click the floor to walk, or an object to examine it."
 	for id in items:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(80,80)
@@ -175,7 +187,7 @@ func refresh_bag():
 				look_.set("content_margin_" + m,7)
 			b.add_theme_stylebox_override(s,look_)
 		b.pressed.connect(pick.bind(id))
-		b.mouse_entered.connect(func(): tip.text = Story.ITEMS[id][0])
+		b.mouse_entered.connect(func(): tip.text = tr(Story.ITEMS[id][0]))
 		b.mouse_exited.connect(func(): tip.text = "")
 		bag.add_child(b)
 
@@ -194,15 +206,18 @@ func travel(where:String):
 	t.tween_property(fade,"color:a",1.0,0.3)
 	await t.finished
 	last_exit = place
-	enter(where)
+	# В картину девочка входит в своём пальто, и краски переодевают её на глазах.
+	enter(where,where != "hall")
 	t = create_tween()
 	t.tween_property(fade,"color:a",0.0,0.35)
 	await t.finished
+	if where != "hall":
+		await hero.transform_to(where)
 	busy = false
 	story.arrival(where)
 	save_game()
 
-func enter(where:String):
+func enter(where:String, changing:=false):
 	place = where
 	cover.visible = false
 	closeup.visible = false
@@ -218,12 +233,15 @@ func enter(where:String):
 	hero = Hero.new()
 	hero.depth = world.depth
 	hero.floor_clamp = world.on_floor
-	hero.wear(where == "hall")
+	hero.wear("home" if changing else where)
 	hero.position = START[where]
 	if where == "hall" and last_exit in ["market","village"]:
 		hero.position = world.spot(last_exit)[3]
 	hero.arrived.connect(on_arrived)
 	world.add_child(hero)
+	if world.dark:
+		# Тьма закрывает героиню, но не интерфейс.
+		world.move_child(world.dark,-1)
 	if where == "hall":
 		watch("village")
 		var small := AtlasTexture.new()
@@ -253,6 +271,7 @@ func watch(where:String):
 # ---------- картина крупным планом
 
 func look(id:String):
+	look_id = id
 	for c in closeup.get_children():
 		closeup.remove_child(c)
 		c.queue_free()
@@ -287,8 +306,8 @@ func look(id:String):
 	closeup.add_child(art)
 	closeup.visible = true
 	if Story.LATER.has(id):
-		button("Отойти",leave_look,closeup,Vector2(562,650),Vector2(156,46))
-		talk(["Я: " + Story.LATER[id][1],"Я: Пальцы упираются в холст. Эта рама пока не пускает."])
+		button("Step back",leave_look,closeup,Vector2(562,650),Vector2(156,46))
+		talk(["Me: " + Story.LATER[id][1],"Me: My fingers just press against the canvas. This frame won't let me in yet."])
 		return
 	var zoom: float = 1180.0 / World.SIZE[id]
 	var i := 0
@@ -324,8 +343,8 @@ func look(id:String):
 		t.tween_property(dot,"scale",Vector2(1.6,1.6),0.6)
 		t.tween_property(dot,"scale",Vector2.ONE,0.6)
 		i += 1
-	button("Войти в картину",func(): travel(id),closeup,Vector2(420,640),Vector2(220,50))
-	button("Отойти",leave_look,closeup,Vector2(660,640),Vector2(200,50))
+	button("Enter the painting",func(): travel(id),closeup,Vector2(420,640),Vector2(220,50))
+	button("Step back",leave_look,closeup,Vector2(660,640),Vector2(200,50))
 
 func leave_look():
 	hush()
@@ -335,7 +354,7 @@ func leave_look():
 # ---------- реплики
 
 func say(line:String):
-	talk(["Я: " + line])
+	talk(["Me: " + line])
 
 func talk(list:Array, then:=Callable()):
 	lines = list.duplicate()
@@ -350,18 +369,21 @@ func next_line():
 		if then.is_valid():
 			then.call()
 		return
-	var line: String = lines.pop_front()
-	var cut := line.find(": ")
-	who.text = line.left(cut)
-	words.text = line.substr(cut + 2)
+	line = lines.pop_front()
+	show_line()
 	caption.visible = true
 	caption.reset_size()
 	caption.position = Vector2(640 - caption.get_combined_minimum_size().x / 2,18)
 	if hero:
-		hero.talking = who.text == "Я"
+		hero.talking = line.begins_with("Me: ")
 		get_tree().create_timer(1.2).timeout.connect(func():
 			if is_instance_valid(hero):
 				hero.talking = false)
+
+func show_line():
+	var cut := line.find(": ")
+	who.text = tr(line.left(cut))
+	words.text = tr(line.substr(cut + 2))
 
 func hush():
 	caption.visible = false
@@ -445,9 +467,9 @@ func hover(p:Vector2):
 		tip.text = ""
 		return
 	var s: Array = world.spot_at(to_world(p))
-	tip.text = "" if s.is_empty() else s[1]
+	tip.text = "" if s.is_empty() else tr(s[1])
 	if selected != "":
-		tip.text = Story.ITEMS[selected][0] + (" → " + s[1] if not s.is_empty() else "")
+		tip.text = tr(Story.ITEMS[selected][0]) + (" → " + tr(s[1]) if not s.is_empty() else "")
 	stage.mouse_default_cursor_shape = CURSOR_ARROW if s.is_empty() else CURSOR_POINTING_HAND
 
 func click(p:Vector2):
@@ -484,6 +506,8 @@ func _input(event:InputEvent):
 	# Пока идёт разговор, щелчок в любом месте листает реплики.
 	if talking() and not busy and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var at: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
+		if language_button.get_rect().has_point(at):
+			return
 		if at.y < 720 and not (closeup.visible and at.y > 630):
 			next_line()
 			get_viewport().set_input_as_handled()
@@ -523,6 +547,42 @@ func _process(delta:float):
 	tip.reset_size()
 	tip.position = Vector2(clampf(mouse.x + 16,4,1270 - tip.size.x),clampf(mouse.y - 34,4,780))
 
+# ---------- язык
+
+func load_language():
+	var cfg := ConfigFile.new()
+	var code: String = LANGUAGES[0][0]
+	if cfg.load(settings_path) == OK:
+		var saved = cfg.get_value("game","language",code)
+		if LANGUAGES.any(func(l): return l[0] == saved):
+			code = saved
+	TranslationServer.set_locale(code)
+	get_window().title = tr("Twelve Frames")
+
+func following_language() -> Array:
+	for i in LANGUAGES.size():
+		if LANGUAGES[i][0] == TranslationServer.get_locale():
+			return LANGUAGES[(i + 1) % LANGUAGES.size()]
+	return LANGUAGES[0]
+
+func show_language():
+	# На кнопке язык, который включится по щелчку.
+	language_button.text = following_language()[1]
+
+func next_language():
+	var cfg := ConfigFile.new()
+	cfg.set_value("game","language",following_language()[0])
+	if cfg.save(settings_path) != OK:
+		push_warning("Language setting was not saved")
+	TranslationServer.set_locale(following_language()[0])
+	get_window().title = tr("Twelve Frames")
+	show_language()
+	tip.text = ""
+	if talking():
+		show_line()
+	if closeup.visible and not Story.LATER.has(look_id):
+		look(look_id)
+
 # ---------- сохранение
 
 func save_game():
@@ -531,7 +591,7 @@ func save_game():
 	cfg.set_value("game","flags",flags)
 	cfg.set_value("game","items",items)
 	if cfg.save(save_path) != OK:
-		note.text = "Не удалось сохранить игру."
+		note.text = "Could not save the game."
 		note.visible = true
 
 func load_game():
@@ -548,13 +608,13 @@ func load_game():
 
 func ask_reset():
 	var b: Button = bar.get_node("Reset")
-	if b.text == "Точно?":
-		b.text = "Заново"
+	if b.text == "Sure?":
+		b.text = "Restart"
 		reset_game()
 		return
-	b.text = "Точно?"
+	b.text = "Sure?"
 	await get_tree().create_timer(3.0).timeout
-	b.text = "Заново"
+	b.text = "Restart"
 
 func reset_game():
 	if busy:
